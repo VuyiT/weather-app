@@ -19,3 +19,12 @@ function processWeatherData(json) {
     });
     return processedData;
 }
+
+
+async function fetchWeatherDataAndProcess() {
+    const json1 = await fetchWeatherData("johannesburg", "metric");
+    const processedJson = processWeatherData(json1);
+    console.log(processedJson);
+}
+
+fetchWeatherDataAndProcess();
