@@ -1,0 +1,15 @@
+async function weatherForecast(location) {
+    const request = new Request(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}/next5days?unitGroup=us&key=JPV5JH377CC3V8MYQ9LM7F9S5`, {mode: "cors"});
+
+    try {
+        const response = await fetch(request);
+        if (!response.ok) {
+                throw new Error(`Response Status: ${response.status}`)
+            }
+            const json = await response.json();
+            console.log(json);
+    } catch (error) {
+        console.error(error.message);
+    }
+}
+weatherForecast("johannesburg");
