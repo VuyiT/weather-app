@@ -7,9 +7,15 @@ async function fetchWeatherData(location, unitGroup) {
                 throw new Error(`Response Status: ${response.status}`)
             }
             const json = await response.json();
-            console.log(json);
+            return json;
     } catch (error) {
         console.error(error.message);
     }
 }
-fetchWeatherData("johannesburg", "metric");
+
+function processWeatherData(json) {
+    const processedData = json.days.map(day => {
+       return {date: day.datetime, humidity: day.humidity, minTemp: day.tempmin, maxTemp: day.tempmax, conditions:  day.conditions, windDir: day.winddir, windSpeed: day.windspeed, precipType: day.preciptype, precipProb: day.precipprob, sunrise: day.sunrise, sunset: day.sunset, temp: day.temp};
+    });
+    return processedData;
+}
