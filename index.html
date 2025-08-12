@@ -7,6 +7,25 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <form action="">
+        <p>
+            <label for="search" >
+                <span>Enter a Town or City Near You: </span>
+                <input type="search" id= "search" name="search">
+            </label>
+        </p>
+        <p>
+            <label for="unit">
+                <span>Choose a Unit Group: </span>
+                <select name="unit" id="unit">
+                    <option value="metric">Metric</option>
+                    <option value="us">US</option>
+                    <option value="uk">UK</option>
+                </select>
+            </label>
+        </p>
+        <button type="button" class="search-button">Search</button>
+    </form>
     <script src="javascript.js"></script>
 </body>
 </html>
