@@ -1,5 +1,5 @@
-async function weatherForecast(location) {
-    const request = new Request(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}/next5days?unitGroup=us&key=JPV5JH377CC3V8MYQ9LM7F9S5`, {mode: "cors"});
+async function weatherForecast(location, unitGroup) {
+    const request = new Request(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}/next5days?unitGroup=${unitGroup}&key=JPV5JH377CC3V8MYQ9LM7F9S5`, {mode: "cors"});
 
     try {
         const response = await fetch(request);
@@ -12,4 +12,4 @@ async function weatherForecast(location) {
         console.error(error.message);
     }
 }
-weatherForecast("johannesburg");
+weatherForecast("johannesburg", "metric");
