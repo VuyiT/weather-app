@@ -7,11 +7,12 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <form action="">
+    <form action="" novalidate>
         <p>
             <label for="search" >
                 <span>Enter a Town or City Near You: </span>
-                <input type="search" id= "search" name="search">
+                <input type="search" id= "search" name="search" required minlength="8">
+                <span class="error" aria-live="polite"></span>
             </label>
         </p>
         <p>
