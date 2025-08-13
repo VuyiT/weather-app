@@ -21,14 +21,13 @@ function processWeatherData(json) {
     return {processedData, cityName};
 }
 
-
-async function fetchWeatherDataAndProcess() {
-    const defaultCity = await fetchWeatherData("johannesburg", "metric");
-    const processedDefaultCity = processWeatherData(defaultCity);
-    console.log(processedDefaultCity);
+async function fetchWeatherDataAndProcess(location, unitGroup) {
+    const json = await fetchWeatherData(location, unitGroup);
+    const processedJson = processWeatherData(json);
+    return processedJson;
 }
 
-fetchWeatherDataAndProcess();
+fetchWeatherDataAndProcess("johannesburg", "metric");
 
 (function() {
     const searchBox = document.querySelector("#search");
