@@ -29,3 +29,44 @@ async function fetchWeatherDataAndProcess() {
 }
 
 fetchWeatherDataAndProcess();
+
+(function() {
+    const searchBox = document.querySelector("#search");
+    const searchError = document.querySelector("#search + span.error");
+    const unitGroup = document.querySelector("#unit");
+    const searchButton = document.querySelector(".search-button");
+
+    async function fetchWeatherDataFromSearch() {
+    const searchValue = searchBox.value;
+    const unitValue = unitGroup.value;
+        const json = await fetchWeatherData(searchValue, unitValue);
+        const processedJson = processWeatherData(json);
+        console.log(processedJson);
+}
+
+searchBox.addEventListener("input", (event) => {
+    if (searchBox.validity.valid) {
+        searchError.textContent = "";
+        searchError.className = "error";
+    }
+    else {
+        showError();
+    }
+});
+
+searchButton.addEventListener("click", fetchWeatherDataFromSearch, (event) => {
+    if (!searchBox.validity.valid) {
+        showError();
+        event.preventDefault();
+    }
+});
+
+function showError() {
+    if (searchBox.validity.valueMissing) {
+        searchError.textContent = "You need to enter a town or city.";
+    } else if (searchBox.validity.tooShort) {
+        searchError.textContent = `Your city should be at least ${searchBox.minLength} characters; you entered ${searchBox.value.length}.`;
+    }
+    searchError.className = "error active";
+}
+})();
