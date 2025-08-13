@@ -53,8 +53,9 @@ input:focus:invalid {
   padding: 0.3em;
 }
 
-label {
+label > .label-span {
     text-align: center;
+    padding-bottom: 5px;
 }
 
 .button-section {
