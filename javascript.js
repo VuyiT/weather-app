@@ -23,9 +23,9 @@ function processWeatherData(json) {
 
 
 async function fetchWeatherDataAndProcess() {
-    const json1 = await fetchWeatherData("johannesburg", "metric");
-    const processedJson = processWeatherData(json1);
-    console.log(processedJson);
+    const defaultCity = await fetchWeatherData("johannesburg", "metric");
+    const processedDefaultCity = processWeatherData(defaultCity);
+    console.log(processedDefaultCity);
 }
 
 fetchWeatherDataAndProcess();
