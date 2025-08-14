@@ -68,12 +68,14 @@ async function displayDefaultCity() {
 }
 
 function updateUI(weatherData) {
+    const searchResults = document.createElement("div");
     const nameDiv = document.createElement("div");
     const cityName = document.createElement("h1");
     cityName.textContent = weatherData.cityName;
     nameDiv.appendChild(cityName);
+    searchResults.appendChild(nameDiv);
     
-    document.body.appendChild(nameDiv);
+    document.body.appendChild(searchResults);
 }
 
 function showError() {
