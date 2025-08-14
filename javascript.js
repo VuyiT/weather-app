@@ -46,19 +46,21 @@ searchBox.addEventListener("input", (event) => {
     }
 });
 
-searchButton.addEventListener("click", async () => {
+searchButton.addEventListener("click", getWeatherDataFromSearch, (event) => {
+    if (!searchBox.validity.valid) {
+        showError();
+        event.preventDefault();
+    }
+});
+
+async function getWeatherDataFromSearch() {
     const searchValue = searchBox.value;
     const unitValue = unitGroup.value;
 
     const processedWeatherData = await fetchAndProcessWeatherData(searchValue, unitValue);
         
     updateUI(processedWeatherData);
-}, (event) => {
-    if (!searchBox.validity.valid) {
-        showError();
-        event.preventDefault();
-    }
-});
+}
 
 async function displayDefaultCity() {
     const defaultCity = await fetchAndProcessWeatherData("johannesburg", "metric");
