@@ -13,12 +13,12 @@ async function fetchWeatherData(location, unitGroup) {
     }
 }
 
-function processWeatherData(json) {
-    const cityName = json.address;
-    const processedData = json.days.map(day => {
+function processWeatherData(data) {
+    const cityName = data.address;
+    const dailyWeatherData = data.days.map(day => {
        return {date: day.datetime, humidity: day.humidity, minTemp: day.tempmin, maxTemp: day.tempmax, conditions:  day.conditions, windDir: day.winddir, windSpeed: day.windspeed, precipType: day.preciptype, precipProb: day.precipprob, sunrise: day.sunrise, sunset: day.sunset, temp: day.temp};
     });
-    return {processedData, cityName};
+    return {dailyWeatherData, cityName};
 }
 
 async function fetchAndProcessWeatherData(location, unitGroup) {
