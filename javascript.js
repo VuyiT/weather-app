@@ -52,13 +52,22 @@ searchButton.addEventListener("click", async () => {
 
     const processedWeatherData = await fetchAndProcessWeatherData(searchValue, unitValue);
         
-    return processedWeatherData;
+    updateUI(processedWeatherData);
 }, (event) => {
     if (!searchBox.validity.valid) {
         showError();
         event.preventDefault();
     }
 });
+
+function updateUI(weatherData) {
+    const nameDiv = document.createElement("div");
+    const cityName = document.createElement("h1");
+    cityName.textContent = weatherData.cityName;
+    nameDiv.appendChild(cityName);
+    
+    document.body.appendChild(nameDiv);
+}
 
 function showError() {
     if (searchBox.validity.valueMissing) {
