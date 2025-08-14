@@ -6,8 +6,8 @@ async function fetchWeatherData(location, unitGroup) {
         if (!response.ok) {
                 throw new Error(`Response Status: ${response.status}`)
             }
-            const json = await response.json();
-            return json;
+            const data = await response.json();
+            return data;
     } catch (error) {
         console.error(error.message);
     }
