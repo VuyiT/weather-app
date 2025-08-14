@@ -60,7 +60,7 @@ searchButton.addEventListener("click", async () => {
     }
 });
 
-async function defaultDisplay() {
+async function displayDefaultCity() {
     const defaultCity = await fetchAndProcessWeatherData("johannesburg", "metric");
     updateUI(defaultCity);
 }
@@ -83,7 +83,7 @@ function showError() {
     searchError.className = "error active";
 }
 
-defaultDisplay();
+displayDefaultCity();
 
 })();
 
