@@ -71,6 +71,7 @@ async function displayDefaultCity(cityToDisplay) {
 }
 
 function updateUI(weatherData) {
+    resetUI();
     const nameDiv = document.createElement("div");
     const cityName = document.createElement("h1");
     cityName.textContent = weatherData.cityName;
@@ -78,6 +79,10 @@ function updateUI(weatherData) {
     weatherDisplayScreen.appendChild(nameDiv);
     
     document.body.appendChild(weatherDisplayScreen);
+}
+
+function resetUI() {
+    weatherDisplayScreen.innerHTML = "";
 }
 
 function showError() {
