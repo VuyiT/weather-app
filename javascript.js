@@ -24,25 +24,17 @@ function processWeatherData(data) {
 async function fetchAndProcessWeatherData(location, unitGroup) {
     const data = await fetchWeatherData(location, unitGroup);
     const processedData = processWeatherData(data);
+    console.log(processedData);
     return processedData;
 }
 
-fetchWeatherDataAndProcess("johannesburg", "metric");
+fetchAndProcessWeatherData("johannesburg", "metric");
 
 (function() {
     const searchBox = document.querySelector("#search");
     const searchError = document.querySelector("#search + span.error");
     const unitGroup = document.querySelector("#unit");
     const searchButton = document.querySelector(".search-button");
-
-    async function fetchProcessedWeatherDataFromSearch() {
-    const searchValue = searchBox.value;
-    const unitValue = unitGroup.value;
-
-    const processedWeatherData = await fetchWeatherDataAndProcess(searchValue, unitValue);
-        
-    return processedWeatherData;
-}
 
 searchBox.addEventListener("input", (event) => {
     if (searchBox.validity.valid) {
@@ -54,7 +46,14 @@ searchBox.addEventListener("input", (event) => {
     }
 });
 
-searchButton.addEventListener("click", fetchProcessedWeatherDataFromSearch, (event) => {
+searchButton.addEventListener("click", async () => {
+    const searchValue = searchBox.value;
+    const unitValue = unitGroup.value;
+
+    const processedWeatherData = await fetchAndProcessWeatherData(searchValue, unitValue);
+        
+    return processedWeatherData;
+}, (event) => {
     if (!searchBox.validity.valid) {
         showError();
         event.preventDefault();
@@ -70,5 +69,5 @@ function showError() {
     searchError.className = "error active";
 }
 
-});
+})();
 
