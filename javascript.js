@@ -22,9 +22,9 @@ function processWeatherData(json) {
 }
 
 async function fetchAndProcessWeatherData(location, unitGroup) {
-    const json = await fetchWeatherData(location, unitGroup);
-    const processedJson = processWeatherData(json);
-    return processedJson;
+    const data = await fetchWeatherData(location, unitGroup);
+    const processedData = processWeatherData(data);
+    return processedData;
 }
 
 fetchWeatherDataAndProcess("johannesburg", "metric");
