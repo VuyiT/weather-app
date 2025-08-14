@@ -36,6 +36,9 @@ fetchAndProcessWeatherData("johannesburg", "metric");
     const unitGroup = document.querySelector("#unit");
     const searchButton = document.querySelector(".search-button");
 
+    const weatherDisplayScreen = document.createElement("div");
+    const DEFAULT_CITY = fetchAndProcessWeatherData("johannesburg", "metric");
+
 searchBox.addEventListener("input", (event) => {
     if (searchBox.validity.valid) {
         searchError.textContent = "";
@@ -62,13 +65,12 @@ async function getWeatherDataFromSearch() {
     updateUI(processedWeatherData);
 }
 
-async function displayDefaultCity() {
-    const defaultCity = await fetchAndProcessWeatherData("johannesburg", "metric");
-    updateUI(defaultCity);
+async function displayDefaultCity(cityToDisplay) {
+    cityToDisplay = await DEFAULT_CITY;
+    updateUI(cityToDisplay);
 }
 
 function updateUI(weatherData) {
-    const weatherDisplayScreen = document.createElement("div");
     const nameDiv = document.createElement("div");
     const cityName = document.createElement("h1");
     cityName.textContent = weatherData.cityName;
