@@ -1,3 +1,31 @@
+(function() {
+    const searchBox = document.querySelector("#search");
+    const searchError = document.querySelector("#search + span.error");
+    const unitGroup = document.querySelector("#unit");
+    const searchButton = document.querySelector(".search-button");
+    const weatherDisplayScreen = document.createElement("div");
+    const DEFAULT_CITY = fetchAndProcessWeatherData("johannesburg", "metric");
+    const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+
+searchBox.addEventListener("input", (event) => {
+    if (searchBox.validity.valid) {
+        searchError.textContent = "";
+        searchError.className = "error";
+    }
+    else {
+        showError();
+    }
+});
+
+searchButton.addEventListener("click", getWeatherDataFromSearch, (event) => {
+    if (!searchBox.validity.valid) {
+        showError();
+        event.preventDefault();
+    }
+});
+
+
 async function fetchWeatherData(location, unitGroup) {
     const request = new Request(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}/next6days?unitGroup=${unitGroup}&key=JPV5JH377CC3V8MYQ9LM7F9S5`, {mode: "cors"});
 
@@ -28,32 +56,6 @@ async function fetchAndProcessWeatherData(location, unitGroup) {
     return processedData;
 }
 
-(function() {
-    const searchBox = document.querySelector("#search");
-    const searchError = document.querySelector("#search + span.error");
-    const unitGroup = document.querySelector("#unit");
-    const searchButton = document.querySelector(".search-button");
-
-    const weatherDisplayScreen = document.createElement("div");
-    const DEFAULT_CITY = fetchAndProcessWeatherData("johannesburg", "metric");
-
-searchBox.addEventListener("input", (event) => {
-    if (searchBox.validity.valid) {
-        searchError.textContent = "";
-        searchError.className = "error";
-    }
-    else {
-        showError();
-    }
-});
-
-searchButton.addEventListener("click", getWeatherDataFromSearch, (event) => {
-    if (!searchBox.validity.valid) {
-        showError();
-        event.preventDefault();
-    }
-});
-
 async function getWeatherDataFromSearch() {
     const searchValue = searchBox.value;
     const unitValue = unitGroup.value;
@@ -70,9 +72,6 @@ async function displayDefaultCity(cityToDisplay) {
 
 function updateUI(weatherData) {
     resetUI();
-
-    const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-
     const nameDiv = document.createElement("div");
     const cityName = document.createElement("h1");
     cityName.textContent = weatherData.cityName;
@@ -217,5 +216,5 @@ function showError() {
 
 displayDefaultCity();
 
-});
+})();
 
