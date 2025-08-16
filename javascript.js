@@ -73,47 +73,65 @@ async function displayDefaultCity(cityToDisplay) {
 function updateUI(weatherData) {
     resetUI();
     const nameDiv = document.createElement("div");
+    nameDiv.classList = "name-div";
     const cityName = document.createElement("h1");
+    cityName.classList = "city-name";
     cityName.textContent = weatherData.cityName;
     nameDiv.appendChild(cityName);
     weatherDisplayScreen.appendChild(nameDiv);
 
+    const tempDivHeading = document.createElement("p");
+    tempDivHeading.classList = "temp-div-heading";
+    tempDivHeading.textContent = "Current";
+    weatherDisplayScreen.appendChild(tempDivHeading);
+
     const tempDiv = document.createElement("div");
+    tempDiv.classList = "temp-div";
     const currentTemp = document.createElement("h2");
+    currentTemp.classList = "current-temp";
     currentTemp.textContent = weatherData.dailyWeatherData[0].temp;
-    const celcius = document.createElement("h3");
-    celcius.textContent = "\u00b0C"
-    const ferenheit = document.createElement("h3");
-    ferenheit.textContent = "\u00b0F"
-    tempDiv.appendChild(currentTemp);
-    tempDiv.appendChild(celcius);
-    tempDiv.appendChild(ferenheit)
+    const unitChosen = document.createElement("h3");
+    unitChosen.classList = "unit-chosen";
+    if (unitGroup.value === "metric") {
+        unitChosen.textContent = "\u00b0C";
+    } else {
+        unitChosen.textContent = "\u00b0F";
+    }
+    tempDiv.append(currentTemp, unitChosen);
     weatherDisplayScreen.appendChild(tempDiv);
     
     const dailyTemps = document.createElement("div");
+    dailyTemps.classList = "daily-temps";
     const dailyWeatherDataDiv = document.createElement("div");
+    dailyWeatherDataDiv.classList = "daily-weather-data-div";
 
     weatherData.dailyWeatherData.forEach(day => {
         const dailyTempDiv = document.createElement("div");
+        dailyTempDiv.classList = "daily-temp-div";
         const weekDay = document.createElement("h3");
+        weekDay.classList = "week-day";
         weekDay.textContent = dayNames[new Date(day.date).getDay()];
         const weatherCondition = document.createElement("p");
+        weatherCondition.classList = "weather-condition";
         weatherCondition.textContent = day.conditions;
         const maxMinTemp = document.createElement("p");
-        maxMinTemp.textContent = `${day.maxTemp} | ${day.minTemp}`;
+        maxMinTemp.classList = "max-min-temp";
+        maxMinTemp.textContent = `${day.minTemp}  |  ${day.maxTemp}`;
         dailyTempDiv.append(weekDay, weatherCondition, maxMinTemp);
         dailyTemps.appendChild(dailyTempDiv);
 
 
         const table = document.createElement("table");
+        table.classList = "table";
         const tableCaption = document.createElement("caption");
-        tableCaption.textContent = `${dayNames[new Date(day.date).getDay()]}'s weather Condtions`;
+        tableCaption.classList = "caption";
+        tableCaption.textContent = `${dayNames[new Date(day.date).getDay()]}'s Weather Condition`;
         table.appendChild(tableCaption);
 
         const humidityRow = document.createElement("tr");
         const humidityHeading = document.createElement("th");
         humidityHeading.textContent = "Humidity";
-        const humidityValue = document.createElement("p");
+        const humidityValue = document.createElement("td");
         humidityValue.textContent = day.humidity;
         humidityRow.append(humidityHeading, humidityValue);
         table.appendChild(humidityRow);
@@ -121,7 +139,7 @@ function updateUI(weatherData) {
         const minTempRow = document.createElement("tr");
         const minTempHeading = document.createElement("th");
         minTempHeading.textContent = "Min Temperature";
-        const minTempValue = document.createElement("p");
+        const minTempValue = document.createElement("td");
         minTempValue.textContent = day.minTemp;
         minTempRow.append(minTempHeading, minTempValue);
         table.appendChild(minTempRow);
@@ -129,7 +147,7 @@ function updateUI(weatherData) {
         const maxTempRow = document.createElement("tr");
         const maxTempHeading = document.createElement("th");
         maxTempHeading.textContent = "Max Temperature";
-        const maxTempValue = document.createElement("p");
+        const maxTempValue = document.createElement("td");
         maxTempValue.textContent = day.maxTemp;
         maxTempRow.append(maxTempHeading, maxTempValue);
         table.appendChild(maxTempRow);
@@ -137,7 +155,7 @@ function updateUI(weatherData) {
         const conditionsRow = document.createElement("tr");
         const conditionsHeading = document.createElement("th");
         conditionsHeading.textContent = "Weather Conditions";
-        const conditionsValue = document.createElement("p");
+        const conditionsValue = document.createElement("td");
         conditionsValue.textContent = day.conditions;
         conditionsRow.append(conditionsHeading, conditionsValue);
         table.appendChild(conditionsRow);
@@ -145,7 +163,7 @@ function updateUI(weatherData) {
         const windDirRow = document.createElement("tr");
         const windDirHeading = document.createElement("th");
         windDirHeading.textContent = "Wind Direction";
-        const windDirValue = document.createElement("p");
+        const windDirValue = document.createElement("td");
         windDirValue.textContent = day.windDir;
         windDirRow.append(windDirHeading, windDirValue);
         table.appendChild(windDirRow);
@@ -153,7 +171,7 @@ function updateUI(weatherData) {
         const windSpeedRow = document.createElement("tr");
         const windSpeedHeading = document.createElement("th");
         windSpeedHeading.textContent = "Wind Speed";
-        const windSpeedValue = document.createElement("p");
+        const windSpeedValue = document.createElement("td");
         windSpeedValue.textContent = day.windSpeed;
         windSpeedRow.append(windSpeedHeading, windSpeedValue);
         table.appendChild(windSpeedRow);
@@ -161,7 +179,7 @@ function updateUI(weatherData) {
         const precipTypeRow = document.createElement("tr");
         const precipTypeHeading = document.createElement("th");
         precipTypeHeading.textContent = "Precip Type";
-        const precipTypeValue = document.createElement("p");
+        const precipTypeValue = document.createElement("td");
         if (day.precipType === null) {
             precipTypeValue.textContent = "None";
         }
@@ -174,7 +192,7 @@ function updateUI(weatherData) {
         const precipProbRow = document.createElement("tr");
         const precipProbHeading = document.createElement("th");
         precipProbHeading.textContent = "Precip Probability";
-        const precipProbValue = document.createElement("p");
+        const precipProbValue = document.createElement("td");
         precipProbValue.textContent = `${day.precipProb}%`;
         precipProbRow.append(precipProbHeading, precipProbValue);
         table.appendChild(precipProbRow);
@@ -182,7 +200,7 @@ function updateUI(weatherData) {
         const sunTimeRow = document.createElement("tr");
         const sunTimeHeading = document.createElement("th");
         sunTimeHeading.textContent = "Sunrise/ Sunset";
-        const sunTimeValue = document.createElement("p");
+        const sunTimeValue = document.createElement("td");
         sunTimeValue.textContent = `${day.sunrise}/ ${day.sunset}`;
         sunTimeRow.append(sunTimeHeading, sunTimeValue);
         table.appendChild(sunTimeRow);
